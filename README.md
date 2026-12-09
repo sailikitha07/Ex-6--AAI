@@ -1,5 +1,5 @@
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>ENTER YOUR NAME: Cholimgapuram Sai Likitha</H3>
+<H3>ENTER YOUR REGISTER NO.: 212224230046</H3>
 <H3>EX. NO.6</H3>
 <H3>DATE:</H3>
 <H1 ALIGN =CENTER>Implementation of Semantic ANalysis</H1>
@@ -17,12 +17,33 @@ Step 5:Iterate through each word in the tokenized text.<br>
 •	Extract synonyms and antonyms using lemma.name() and lemma.antonyms()[0].name() respectively.<br>
 •	Print the unique sets of synonyms and antonyms.
 <H3>Program:</H3>
-
-Insert your code here
-
+```
+import nltk
+nltk.download('punkt')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
+from nltk.tokenize import word_tokenize
+from nltk.corpus import wordnet
+sentence = input('Enter a sentence: ')
+tokens = word_tokenize(sentence)
+pos_tags = nltk.pos_tag(tokens)
+print('\nParts of Speech:')
+for word, tag in pos_tags:
+    print(f'  {word}: {tag}')
+Veb_words = [word for word, tag in pos_tags if tag.startswith('VB')]
+synonyms = []
+antonyms = []
+for word in Veb_words:
+    for syn in wordnet.synsets(word):
+        for lemma in syn.lemmas():
+            synonyms.append(lemma.name())
+            if lemma.antonyms():
+                antonyms.append(lemma.antonyms()[0].name())
+print('Synonyms:', set(synonyms))
+print('Antonyms:', set(antonyms))
+```
 <H3>Output</H3>
-
-Show your results here
+<img width="792" height="168" alt="image" src="https://github.com/user-attachments/assets/95ca8d78-5e24-4140-8070-9bc2cfbe866e" />
 
 <H3>Result:</H3>
 Thus ,the program to perform the Parts of Speech identification and Synonymis executed sucessfully.
