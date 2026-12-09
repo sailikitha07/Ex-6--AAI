@@ -17,6 +17,7 @@ Step 5:Iterate through each word in the tokenized text.<br>
 •	Extract synonyms and antonyms using lemma.name() and lemma.antonyms()[0].name() respectively.<br>
 •	Print the unique sets of synonyms and antonyms.
 <H3>Program:</H3>
+
 ```
 import nltk
 nltk.download('punkt')
@@ -41,6 +42,7 @@ for word in Veb_words:
                 antonyms.append(lemma.antonyms()[0].name())
 print('Synonyms:', set(synonyms))
 print('Antonyms:', set(antonyms))
+
 ```
 <H3>Output</H3>
 <img width="792" height="168" alt="image" src="https://github.com/user-attachments/assets/95ca8d78-5e24-4140-8070-9bc2cfbe866e" />
